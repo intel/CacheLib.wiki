@@ -105,7 +105,7 @@ This experiment shows the benefits of expanding the memory capacity of a single 
 ![image](https://github.com/intel/CacheLib/assets/1198314/89347ed0-12aa-4702-b262-c4b9e45d7dca)
 ![image](https://github.com/intel/CacheLib/assets/1198314/191bd59a-922d-4f89-b005-3ebc0ba1c708)
 
-## CXL bandwidth expansion with Multi-Tier CacheLib
+## CXL bandwidth expansion with CacheLib
 
 For our configuration for CXL Memory Expander, we experimented on Intel Xeon Platinum 8480. The maximum bandwidth of a single server was increased by 50% with the CXL Expander. SK Hynix's HMSDK was used and allocated according to the bandwidth ratio of DRAM and CXL. We use the CDN synthetic workload from CacheBench with number of keys to 8M, the number of operations per thread to 5M, and the number of threads to 200. The cache size was set variously from 8GB to 224GB.
 
