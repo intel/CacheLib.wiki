@@ -78,11 +78,11 @@ Our design removes holding the eviction queue lock for steps 1-6 and only locks 
 
 ![image](https://github.com/intel/CacheLib/assets/1198314/19bec93c-cc93-442e-922a-cb0e2c5eb04a)
 
-# Performance Analysis
+# Performance Analysis With PMEM as a substitute for CXL
 
 CacheLib is shipped with its own benchmarking tool, CacheBench, that provides several open-source synthetic workloads inspired by Meta’s own services. When evaluating the performance of our multi-tier design we often look at the following metrics: hit ratio, throughput, p50-999 latency, and CPU utilization. We have found that several of CacheLib’s internal configuration options have significant impact on performance, such as hash table size (larger size means less collisions and chaining). 
 
-In our evaluation we focus on the hit ratio (leader and follower) workloads for Meta’s Graph Cache system. We scale these workloads to use 3.2B keys (leader) and 1.3B keys (follower) with a backing 256GB SSD cache and vary the byte-addressable cache size. Since we do not have access to CXL memory device, we substitute with Optane PMEM since it is also byte addressable. 
+In our evaluation here we focus on the hit ratio (leader and follower) workloads for Meta’s Graph Cache system. We scale these workloads to use 3.2B keys (leader) and 1.3B keys (follower) with a backing 256GB SSD cache and vary the byte-addressable cache size. We use PMEM in these experiments in place of CXL. Later, in our collaboration with SKHynix we show results with CXL memory. 
 
 In the charts below – we show that an additional 8GB of byte addressable memory improves the throughput by over 1.5x – comparing the 20GB cache sizes to the 12GB cache sizes. This is because the cache throughput is bound by the I/O done by the SSD cache. Since more data now resides in byte-addressable memory as shown by the improved hit ratio (mem), a larger portion of requests will be served from byte-addressable memory compared to the SSD.
 
@@ -91,6 +91,28 @@ In the charts below – we show that an additional 8GB of byte addressable memor
 We also show that the performance does not degrade when using multi-tier (4G DRAM + 16GB PMEM and 4GB DRAM + 8GB PMEM). The tiered version of CacheLib is able to provide sufficient peformance such that the overhead of moving the data among the tiers is not the bottleneck in performance. In fact, compared to the upstream version of CacheLib (20GB) – our multi-tier design beats the single tier slightly due to the productivity of the background workers. By keeping allocation slots free, incoming allocations take significantly lower time since there is no need to peform any eviction. 
 
 The latency chart shows the drop in P99 latency compared to single tier 12GB system when using background eviction in multi-tier CacheLib. We significantly decrease the GET P99 latency due to reduced time spent waiting for spin locks on the LRU lists. This is illustrated by lower CPU utilization on the right pane. SET P99 latency is also reduced since incoming allocation requests do not always need to perform eviction as the background threads will have kept an allocation slot open. This is the same reason why throughput improves slightly over the single tier version without background eviction.
+
+# Performance Analysis with CXL memory from SKHynix
+
+## CXL memory expansion with Multi-Tier CacheLib
+
+For our configuration for CXL Memory Expander, we experimented on Intel Xeon Platinum 8480. We use the CDN synthetic workload from CacheBench with number of keys to 8M, the number of operations per thread to 5M, and the number of threads to 24. In the case of OS Interleaving (1:3), SK Hynix's HMSDK (https://github.com/skhynix/hmsdk), was used to allocate memory according to the DRAM and CXL Memory Capacity Ratio. In the case of CacheLib Multi-tier, 10 background promoters and evictors were set. For the case of CXL memory capacity expansion, DRAM:CXL was set to 1:3 ratio. The cache sizes and configuration are detailed in the table below:
+
+![image](https://github.com/intel/CacheLib/assets/1198314/bc1aa1c6-085b-490c-9d51-786ae6f0d6ce)
+
+This experiment shows the benefits of expanding the memory capacity of a single server with CXL Memory. We show that multi-tier CacheLib can obtain additional performance gains compared to OS interleaving with HMSDK from SKHynix. With the additional CXL memory, GET throughput is improved by 1.26x~1.70x compared to DRAM only configuration. 
+
+![image](https://github.com/intel/CacheLib/assets/1198314/89347ed0-12aa-4702-b262-c4b9e45d7dca)
+![image](https://github.com/intel/CacheLib/assets/1198314/191bd59a-922d-4f89-b005-3ebc0ba1c708)
+
+## CXL bandwidth expansion with Multi-Tier CacheLib
+
+For our configuration for CXL Memory Expander, we experimented on Intel Xeon Platinum 8480. The maximum bandwidth of a single server was increased by 50% with the CXL Expander. SK Hynix's HMSDK was used and allocated according to the bandwidth ratio of DRAM and CXL. We use the CDN synthetic workload from CacheBench with number of keys to 8M, the number of operations per thread to 5M, and the number of threads to 200. The cache size was set variously from 8GB to 224GB.
+
+CXL Memory can expand system memory additionally without consuming DIMM channels. In other words, it has the advantage of being able to expand the capacity and bandwidth of a single server. This experiment can show the bandwidth expansion effect of CXL for workloads with high memory bandwidth requirements. When CXL memory was added compared to the server configured only with DRAM, the memory bandwidth was expanded and GET throughput improved by 1.25x~1.41x compared to DRAM only. In the case of p99 latency, it decreased by 17%~41% compared to DRAM Only. We show the results on the figures below:
+
+![image](https://github.com/intel/CacheLib/assets/1198314/cb04a392-d044-4a03-918b-662483b5bdea)
+![image](https://github.com/intel/CacheLib/assets/1198314/7b29f5fb-ee9d-4019-81c6-8f2dc647da2c)
 
 
 # Conclusion
