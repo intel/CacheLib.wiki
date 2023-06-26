@@ -82,7 +82,7 @@ Our design removes holding the eviction queue lock for steps 1-6 and only locks 
 
 CacheLib is shipped with its own benchmarking tool, CacheBench, that provides several open-source synthetic workloads inspired by Meta’s own services. When evaluating the performance of our multi-tier design we often look at the following metrics: hit ratio, throughput, p50-999 latency, and CPU utilization. We have found that several of CacheLib’s internal configuration options have significant impact on performance, such as hash table size (larger size means less collisions and chaining). 
 
-In our evaluation here we focus on the hit ratio (leader and follower) workloads for Meta’s Graph Cache system. We scale these workloads to use 3.2B keys (leader) and 1.3B keys (follower) with a backing 256GB SSD cache and vary the byte-addressable cache size. We use PMEM in these experiments in place of CXL. Later, in our collaboration with SKHynix we show results with CXL memory. 
+In our evaluation here we focus on the hit ratio (leader and follower) workloads for Meta’s Graph Cache system. We scale these workloads to use 3.2B keys (leader) and 1.3B keys (follower) with a backing 256GB SSD cache and vary the byte-addressable cache size. We use PMEM in these experiments in place of CXL. Later, in our collaboration with SK Hynix we show results with CXL memory. 
 
 In the charts below – we show that an additional 8GB of byte addressable memory improves the throughput by over 1.5x – comparing the 20GB cache sizes to the 12GB cache sizes. This is because the cache throughput is bound by the I/O done by the SSD cache. Since more data now resides in byte-addressable memory as shown by the improved hit ratio (mem), a larger portion of requests will be served from byte-addressable memory compared to the SSD.
 
@@ -92,7 +92,7 @@ We also show that the performance does not degrade when using multi-tier (4G DRA
 
 The latency chart shows the drop in P99 latency compared to single tier 12GB system when using background eviction in multi-tier CacheLib. We significantly decrease the GET P99 latency due to reduced time spent waiting for spin locks on the LRU lists. This is illustrated by lower CPU utilization on the right pane. SET P99 latency is also reduced since incoming allocation requests do not always need to perform eviction as the background threads will have kept an allocation slot open. This is the same reason why throughput improves slightly over the single tier version without background eviction.
 
-# Performance Analysis with CXL memory from SKHynix
+# Performance Analysis with CXL memory from SK Hynix
 
 ## CXL memory expansion with Multi-Tier CacheLib
 
@@ -100,7 +100,7 @@ For our configuration for CXL Memory Expander, we experimented on Intel Xeon Pla
 
 ![image](https://github.com/intel/CacheLib/assets/1198314/bc1aa1c6-085b-490c-9d51-786ae6f0d6ce)
 
-This experiment shows the benefits of expanding the memory capacity of a single server with CXL Memory. We show that multi-tier CacheLib can obtain additional performance gains compared to OS interleaving with HMSDK from SKHynix. With the additional CXL memory, GET throughput is improved by 1.26x~1.70x compared to DRAM only configuration. 
+This experiment shows the benefits of expanding the memory capacity of a single server with CXL Memory. We show that multi-tier CacheLib can obtain additional performance gains compared to OS interleaving with HMSDK from SK Hynix. With the additional CXL memory, GET throughput is improved by 1.26x~1.70x compared to DRAM only configuration. 
 
 ![image](https://github.com/intel/CacheLib/assets/1198314/89347ed0-12aa-4702-b262-c4b9e45d7dca)
 ![image](https://github.com/intel/CacheLib/assets/1198314/191bd59a-922d-4f89-b005-3ebc0ba1c708)
