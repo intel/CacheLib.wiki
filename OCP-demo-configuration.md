@@ -1,5 +1,3 @@
-Performance varies by use, configuration and other factors. Learn more at www.Intel.com/PerformanceIndex.
-
 ## Hardware
 
 * 2 x Intel Xeon Platinum 8470 Processor @2.0GHz
@@ -362,3 +360,9 @@ CacheLib version: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f9
 ```
 
 </details>
+
+Performance varies by use, configuration and other factors. Learn more at www.Intel.com/PerformanceIndex.
+
+Performance results are based on testing as of dates shown in configurations and may not reflect all publicly available ​updates.  See backup for configuration details.  No product or component can be absolutely secure.
+
+© Intel Corporation.  Intel, the Intel logo, and other Intel marks are trademarks of Intel Corporation or its subsidiaries.  Other names and brands may be claimed as the property of others​.
