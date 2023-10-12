@@ -128,7 +128,11 @@ CacheLib version: https://github.com/intel/CacheLib/tree/b99f2b30aa7efb737d6f7ac
 </details>
 
 # Bandwith-expanded (DRAM+CXL) CacheLib vs DRAM-only CacheLib
-CacheLib version: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0
+CacheLib version:
+
+* DRAM Only: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0
+* DRAM+CXL: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0 with memory allocation patch
+
 
 <details> <summary> Cachebench configuration (DRAM 128GB + CXL 32GB) </summary>
 
@@ -216,7 +220,11 @@ CacheLib version: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f9
 </details>
 
 # CXL Hybrid Cache (CXL+NVMe) vs DRAM Hybrid Cache (DRAM + NVMe)
-CacheLib version: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0 with memory allocation patch
+CacheLib version:
+
+* DRAM Only: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0
+* DRAM+CXL: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f94c7cdb33631d5e381ab0 with memory allocation patch
+
 
 <details> <summary> Cachebench configuration (DRAM 32GB + NVMe 468GB) </summary>
 
