@@ -361,6 +361,8 @@ CacheLib version: https://github.com/facebook/CacheLib/tree/55d1e748f34c425018f9
 
 </details>
 
+# Notice and Disclaimers
+
 Performance varies by use, configuration and other factors. Learn more at www.Intel.com/PerformanceIndex.
 
 Performance results are based on testing as of dates shown in configurations and may not reflect all publicly available ​updates.  See backup for configuration details.  No product or component can be absolutely secure.
