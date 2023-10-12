@@ -1,3 +1,5 @@
+Performance varies by use, configuration and other factors. Learn more at www.Intel.com/PerformanceIndex.
+
 ## Hardware
 
 * 2 x Intel Xeon Platinum 8470 Processor @2.0GHz
