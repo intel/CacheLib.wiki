@@ -1,9 +1,9 @@
 ## Hardware
 
-* 1 x Intel Xeon Platinum 8470 Processor @2.0GHz
-* 52 cores, hyperthreading enabled
-* 8 DDR5-4800 channels per socket, 128GB in total
-* 2 CXL memory expanders per socket, 192 GB in total
+* 2 x Intel Xeon Platinum 8470 Processor @2.0GHz
+* 52 cores/socket, hyperthreading enabled
+* 16x 64GB DDR5-4800 channels per socket, 1TB/socket in total
+* 3x 96GB CXL memory expanders per socket, 288 GB in total
 
 CXL2.0 memory expander:
 * EDSFF E3.S, PCIe Gen 5.0 x8 interface, 96GB ​
